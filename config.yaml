@@ -66,7 +66,7 @@ proxy-providers:
       lazy: true
     override:
       additional-prefix: "[机场1] "
-    filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|Expire|Traffic)).*$"
+    filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
   # airport2:
   #   type: http
   #   url: "https://example.com/REPLACE_WITH_AIRPORT_2_SUBSCRIPTION"
@@ -80,7 +80,7 @@ proxy-providers:
   #     lazy: true
   #   override:
   #     additional-prefix: "[机场2] "
-  #   filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|Expire|Traffic)).*$"
+  #   filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
 
 proxy-groups:
   - name: 🚀 节点选择
@@ -94,6 +94,7 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
 
   - name: 🔀 故障转移
@@ -101,6 +102,7 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
 
   - name: 🤖 OpenAI
@@ -170,14 +172,16 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
-    filter: "(?i)(🇭🇰 香港|Hong Kong|HK|🇭🇰)"
+    filter: "(?i)(🇭🇰 香港|Hong Kong|HK|HKG|🇭🇰)"
   - name: 🏝️ 台湾
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
     filter: "(?i)(🏝️ 台湾|台灣|Taiwan|TW|🇹🇼)"
   - name: 🇯🇵 日本
@@ -186,38 +190,43 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
-    filter: "(?i)(🇯🇵 日本|Japan|JP|东京|大阪|🇯🇵)"
+    filter: "(?i)(🇯🇵 日本|Japan|JP|东京|大阪|NRT|HND|KIX|🇯🇵)"
   - name: 🇸🇬 新加坡
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
-    filter: "(?i)(🇸🇬 新加坡|狮城|Singapore|SG|🇸🇬)"
+    filter: "(?i)(🇸🇬 新加坡|狮城|Singapore|SG|SIN|XSP|🇸🇬)"
   - name: 🇰🇷 韩国
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
-    filter: "(?i)(🇰🇷 韩国|韓國|Korea|KR|首尔|🇰🇷)"
+    filter: "(?i)(🇰🇷 韩国|韓國|Korea|KR|首尔|ICN|🇰🇷)"
   - name: 🇺🇸 美国
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
-    filter: "(?i)(🇺🇸 美国|美國|United States|USA|US|洛杉矶|硅谷|🇺🇸)"
+    filter: "(?i)(🇺🇸 美国|美國|United States|USA|US|洛杉矶|硅谷|LAX|SJC|SFO|JFK|🇺🇸)"
   - name: 🇪🇺 欧洲
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
+    empty-fallback: REJECT
     use: [airport1]
     filter: "(?i)(🇪🇺 欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
 
@@ -349,6 +358,14 @@ rule-providers:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs"
     path: ./ruleset/social-domain.mrs
+  tiktok-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs"
+    path: ./ruleset/tiktok-domain.mrs
+  paypal-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs"
+    path: ./ruleset/paypal-domain.mrs
   cn-domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
@@ -390,6 +407,8 @@ rules:
   - RULE-SET,telegram-ip,✈️ Telegram,no-resolve
   - RULE-SET,twitter-domain,🐦 Twitter
   - RULE-SET,social-domain,💬 其他社交
+  - RULE-SET,tiktok-domain,💬 其他社交
+  - RULE-SET,paypal-domain,🚀 节点选择
   - RULE-SET,github-domain,🐙 GitHub
   - RULE-SET,steam-domain,🎮 Steam
   - RULE-SET,apple-domain,🍎 Apple
