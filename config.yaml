@@ -127,7 +127,13 @@ proxy-groups:
   - name: 流媒体
     type: select
     proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
-  - name: 社交
+  - name: Telegram
+    type: select
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
+  - name: Twitter
+    type: select
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
+  - name: 其他社交
     type: select
     proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
   - name: GitHub
@@ -380,10 +386,10 @@ rules:
   - RULE-SET,netflix-domain,流媒体
   - RULE-SET,disney-domain,流媒体
   - RULE-SET,spotify-domain,流媒体
-  - RULE-SET,telegram-domain,社交
-  - RULE-SET,telegram-ip,社交,no-resolve
-  - RULE-SET,twitter-domain,社交
-  - RULE-SET,social-domain,社交
+  - RULE-SET,telegram-domain,Telegram
+  - RULE-SET,telegram-ip,Telegram,no-resolve
+  - RULE-SET,twitter-domain,Twitter
+  - RULE-SET,social-domain,其他社交
   - RULE-SET,github-domain,GitHub
   - RULE-SET,steam-domain,Steam
   - RULE-SET,apple-domain,Apple
