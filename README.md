@@ -1,6 +1,6 @@
 # clash-rules
 
-个人 Mihomo / Clash 分流配置。机场只提供节点，策略组和规则自己维护，电脑（Clash Verge Rev）和路由器（OpenWrt / OpenClash）共用同一份 `config.yaml`。
+个人自用 Mihomo / Clash 分流配置，仅供本人使用，不保证适用于他人。机场只提供节点，策略组和规则自己维护，电脑（Clash Verge Rev）和路由器（OpenWrt / OpenClash）共用同一份 `config.yaml`。
 
 ## 结构
 
