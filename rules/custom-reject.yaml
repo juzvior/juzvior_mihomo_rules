@@ -1,0 +1,3 @@
+payload: []
+  # 强制拦截的域名写这里，一行一条。示例：
+  # - DOMAIN-SUFFIX,ads.example.com
