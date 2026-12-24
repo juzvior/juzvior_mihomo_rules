@@ -247,7 +247,7 @@ proxy-groups:
     lazy: true
     empty-fallback: REJECT
     use: [airport1]
-    filter: "(?i)(低倍|0\.[0-9]|免费|free)"
+    filter: "(?i)(低倍|0.[0-9]|免费|free)"
   - name: 🏠 家宽
     type: url-test
     url: https://www.gstatic.com/generate_204
