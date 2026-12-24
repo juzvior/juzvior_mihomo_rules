@@ -83,12 +83,12 @@ proxy-providers:
   #   filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|Expire|Traffic)).*$"
 
 proxy-groups:
-  - name: 节点选择
+  - name: 🚀 节点选择
     type: select
-    proxies: [自动选择, 故障转移, 香港, 台湾, 日本, 新加坡, 韩国, 美国, DIRECT]
+    proxies: [⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
     use: [airport1]
 
-  - name: 自动选择
+  - name: ⚡ 自动选择
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -96,130 +96,130 @@ proxy-groups:
     lazy: true
     use: [airport1]
 
-  - name: 故障转移
+  - name: 🔀 故障转移
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 300
     lazy: true
     use: [airport1]
 
-  - name: OpenAI
+  - name: 🤖 OpenAI
     type: select
-    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
-  - name: Claude
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+  - name: 🧠 Claude
     type: select
-    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
-  - name: Gemini
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+  - name: ✨ Gemini
     type: select
-    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
-  - name: 其他AI
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+  - name: 🔮 其他AI
     type: select
-    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
-  - name: Muse
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+  - name: 💡 Muse
     type: select
-    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
-  - name: Google
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+  - name: 🔍 Google
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
-  - name: YouTube
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+  - name: 📺 YouTube
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
-  - name: 流媒体
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+  - name: 🎬 流媒体
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
-  - name: Telegram
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+  - name: ✈️ Telegram
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
-  - name: Twitter
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+  - name: 🐦 Twitter
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
-  - name: 其他社交
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+  - name: 💬 其他社交
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
-  - name: GitHub
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+  - name: 🐙 GitHub
     type: select
-    proxies: [节点选择, 香港, 日本, 新加坡, 美国, 台湾, 欧洲]
-  - name: Steam
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇹🇼 台湾, 🇪🇺 欧洲]
+  - name: 🎮 Steam
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, DIRECT]
-  - name: Apple
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
+  - name: 🍎 Apple
     type: select
-    proxies: [DIRECT, 节点选择]
-  - name: Microsoft
+    proxies: [DIRECT, 🚀 节点选择]
+  - name: 🪟 Microsoft
     type: select
-    proxies: [DIRECT, 节点选择]
-  - name: PT站
+    proxies: [DIRECT, 🚀 节点选择]
+  - name: 📥 PT站
     type: select
-    proxies: [DIRECT, 节点选择]
-  - name: 广告拦截
+    proxies: [DIRECT, 🚀 节点选择]
+  - name: 🛑 广告拦截
     type: select
     proxies: [REJECT, DIRECT]
-  - name: 国内直连
+  - name: 🇨🇳 国内直连
     type: select
-    proxies: [DIRECT, 节点选择]
-  - name: 国外网站
+    proxies: [DIRECT, 🚀 节点选择]
+  - name: 🌐 国外网站
     type: select
-    proxies: [DIRECT, 节点选择]
-  - name: 漏网之鱼
+    proxies: [DIRECT, 🚀 节点选择]
+  - name: 🐟 漏网之鱼
     type: select
-    proxies: [DIRECT, 节点选择]
+    proxies: [DIRECT, 🚀 节点选择]
 
-  - name: 香港
+  - name: 🇭🇰 香港
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(香港|Hong Kong|HK|🇭🇰)"
-  - name: 台湾
+    filter: "(?i)(🇭🇰 香港|Hong Kong|HK|🇭🇰)"
+  - name: 🇹🇼 台湾
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(台湾|台灣|Taiwan|TW|🇹🇼)"
-  - name: 日本
+    filter: "(?i)(🇹🇼 台湾|台灣|Taiwan|TW|🇹🇼)"
+  - name: 🇯🇵 日本
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(日本|Japan|JP|东京|大阪|🇯🇵)"
-  - name: 新加坡
+    filter: "(?i)(🇯🇵 日本|Japan|JP|东京|大阪|🇯🇵)"
+  - name: 🇸🇬 新加坡
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(新加坡|狮城|Singapore|SG|🇸🇬)"
-  - name: 韩国
+    filter: "(?i)(🇸🇬 新加坡|狮城|Singapore|SG|🇸🇬)"
+  - name: 🇰🇷 韩国
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(韩国|韓國|Korea|KR|首尔|🇰🇷)"
-  - name: 美国
+    filter: "(?i)(🇰🇷 韩国|韓國|Korea|KR|首尔|🇰🇷)"
+  - name: 🇺🇸 美国
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(美国|美國|United States|USA|US|洛杉矶|硅谷|🇺🇸)"
-  - name: 欧洲
+    filter: "(?i)(🇺🇸 美国|美國|United States|USA|US|洛杉矶|硅谷|🇺🇸)"
+  - name: 🇪🇺 欧洲
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
+    filter: "(?i)(🇪🇺 欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
 
 rule-anchor:
   domain: &domain
@@ -227,19 +227,19 @@ rule-anchor:
     behavior: domain
     format: mrs
     interval: 86400
-    proxy: 节点选择
+    proxy: 🚀 节点选择
   ipcidr: &ipcidr
     type: http
     behavior: ipcidr
     format: mrs
     interval: 86400
-    proxy: 节点选择
+    proxy: 🚀 节点选择
   classical: &classical
     type: http
     behavior: classical
     format: yaml
     interval: 86400
-    proxy: 节点选择
+    proxy: 🚀 节点选择
 
 rule-providers:
   # 自己的规则：改仓库 rules/ 下文件，客户端每天自动拉取，也可手动刷新。
@@ -366,36 +366,36 @@ rules:
   # 自己的规则最优先；白名单模式：只有明确命中的才走代理，其余直连
   - RULE-SET,custom-reject,REJECT
   - RULE-SET,custom-direct,DIRECT
-  - RULE-SET,custom-proxy,节点选择
-  - RULE-SET,pt-sites,PT站
+  - RULE-SET,custom-proxy,🚀 节点选择
+  - RULE-SET,pt-sites,📥 PT站
 
   - RULE-SET,private-domain,DIRECT
   - RULE-SET,private-ip,DIRECT,no-resolve
-  - RULE-SET,ads-domain,广告拦截
+  - RULE-SET,ads-domain,🛑 广告拦截
   - RULE-SET,apple-cn-domain,DIRECT
   - RULE-SET,steam-cn-domain,DIRECT
 
-  - RULE-SET,openai-domain,OpenAI
-  - RULE-SET,anthropic-domain,Claude
-  - RULE-SET,gemini-domain,Gemini
-  - DOMAIN-SUFFIX,muse.ai,Muse
-  - DOMAIN-SUFFIX,meta.ai,Muse
-  - RULE-SET,ai-domain,其他AI
-  - RULE-SET,youtube-domain,YouTube
-  - RULE-SET,google-domain,Google
-  - RULE-SET,netflix-domain,流媒体
-  - RULE-SET,disney-domain,流媒体
-  - RULE-SET,spotify-domain,流媒体
-  - RULE-SET,telegram-domain,Telegram
-  - RULE-SET,telegram-ip,Telegram,no-resolve
-  - RULE-SET,twitter-domain,Twitter
-  - RULE-SET,social-domain,其他社交
-  - RULE-SET,github-domain,GitHub
-  - RULE-SET,steam-domain,Steam
-  - RULE-SET,apple-domain,Apple
-  - RULE-SET,microsoft-domain,Microsoft
+  - RULE-SET,openai-domain,🤖 OpenAI
+  - RULE-SET,anthropic-domain,🧠 Claude
+  - RULE-SET,gemini-domain,✨ Gemini
+  - DOMAIN-SUFFIX,muse.ai,💡 Muse
+  - DOMAIN-SUFFIX,meta.ai,💡 Muse
+  - RULE-SET,ai-domain,🔮 其他AI
+  - RULE-SET,youtube-domain,📺 YouTube
+  - RULE-SET,google-domain,🔍 Google
+  - RULE-SET,netflix-domain,🎬 流媒体
+  - RULE-SET,disney-domain,🎬 流媒体
+  - RULE-SET,spotify-domain,🎬 流媒体
+  - RULE-SET,telegram-domain,✈️ Telegram
+  - RULE-SET,telegram-ip,✈️ Telegram,no-resolve
+  - RULE-SET,twitter-domain,🐦 Twitter
+  - RULE-SET,social-domain,💬 其他社交
+  - RULE-SET,github-domain,🐙 GitHub
+  - RULE-SET,steam-domain,🎮 Steam
+  - RULE-SET,apple-domain,🍎 Apple
+  - RULE-SET,microsoft-domain,🪟 Microsoft
 
-  - RULE-SET,cn-domain,国内直连
-  - RULE-SET,geolocation-not-cn,国外网站
-  - RULE-SET,cn-ip,国内直连,no-resolve
-  - MATCH,漏网之鱼
+  - RULE-SET,cn-domain,🇨🇳 国内直连
+  - RULE-SET,geolocation-not-cn,🌐 国外网站
+  - RULE-SET,cn-ip,🇨🇳 国内直连,no-resolve
+  - MATCH,🐟 漏网之鱼
