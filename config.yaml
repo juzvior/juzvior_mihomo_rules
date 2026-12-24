@@ -85,7 +85,7 @@ proxy-providers:
 proxy-groups:
   - name: 🚀 节点选择
     type: select
-    proxies: [⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
+    proxies: [⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
     use: [airport1]
 
   - name: ⚡ 自动选择
@@ -105,43 +105,43 @@ proxy-groups:
 
   - name: 🤖 OpenAI
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🧠 Claude
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: ✨ Gemini
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🔮 其他AI
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 💡 Muse
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇹🇼 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🔍 Google
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 📺 YouTube
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🎬 流媒体
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: ✈️ Telegram
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🐦 Twitter
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 💬 其他社交
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🐙 GitHub
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇹🇼 台湾, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🏝️ 台湾, 🇪🇺 欧洲]
   - name: 🎮 Steam
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
   - name: 🍎 Apple
     type: select
     proxies: [DIRECT, 🚀 节点选择]
@@ -172,14 +172,14 @@ proxy-groups:
     lazy: true
     use: [airport1]
     filter: "(?i)(🇭🇰 香港|Hong Kong|HK|🇭🇰)"
-  - name: 🇹🇼 台湾
+  - name: 🏝️ 台湾
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
     lazy: true
     use: [airport1]
-    filter: "(?i)(🇹🇼 台湾|台灣|Taiwan|TW|🇹🇼)"
+    filter: "(?i)(🏝️ 台湾|台灣|Taiwan|TW|🇹🇼)"
   - name: 🇯🇵 日本
     type: url-test
     url: https://www.gstatic.com/generate_204
