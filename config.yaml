@@ -21,7 +21,7 @@ proxy-providers:
       additional-prefix: "[机场1] "  # 节点名前缀，区分机场
       proxy-name:  # 节点名替换：台湾旗 emoji 不渲染，换成岛
         - pattern: "🇹🇼"
-          target: "🏝️"
+          target: "🇨🇳"
     filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|确认客户端|已弃用|最新版本|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"  # 过滤机场信息占位节点
 
 # ===== 基础设置 =====
@@ -101,7 +101,7 @@ tun:
 proxy-groups:
   - name: 🚀 节点选择
     type: select
-    proxies: [⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
+    proxies: [⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
     use: [airport1]
 
   - name: ⚡ 自动选择
@@ -123,46 +123,46 @@ proxy-groups:
 
   - name: 🤖 OpenAI
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🧠 Claude
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: ✨ Gemini
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🔮 其他AI
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 💡 Muse
     type: select
-    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🏝️ 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🔍 Google
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 📺 YouTube
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🎬 流媒体
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: ✈️ Telegram
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🐦 Twitter
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🎵 TikTok
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 💬 其他社交
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🐙 GitHub
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🏝️ 台湾, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇨🇳 台湾, 🇪🇺 欧洲]
   - name: 🎮 Steam
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
   - name: 🍎 Apple
     type: select
     proxies: [DIRECT, 🚀 节点选择]
@@ -194,7 +194,7 @@ proxy-groups:
     empty-fallback: REJECT
     use: [airport1]
     filter: "(?i)(🇭🇰 香港|Hong Kong|HK|HKG|🇭🇰)"
-  - name: 🏝️ 台湾
+  - name: 🇨🇳 台湾
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -202,7 +202,7 @@ proxy-groups:
     lazy: true
     empty-fallback: REJECT
     use: [airport1]
-    filter: "(?i)(🏝️ 台湾|台灣|Taiwan|TW|🇹🇼)"
+    filter: "(?i)(🇨🇳 台湾|台灣|Taiwan|TW|🇹🇼)"
   - name: 🇯🇵 日本
     type: url-test
     url: https://www.gstatic.com/generate_204
