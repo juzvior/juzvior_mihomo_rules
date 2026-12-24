@@ -1,0 +1,4 @@
+[YAML]
+proxy-providers:
+  airport1:
+    url: "REPLACE_WITH_AIRPORT_SUBSCRIPTION_URL"
