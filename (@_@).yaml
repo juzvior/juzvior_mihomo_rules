@@ -290,10 +290,6 @@ rule-providers:
     url: "https://raw.githubusercontent.com/juzvior/juzvior_mihomo_rules/main/rules/pt-sites.yaml"
     path: ./ruleset/pt-sites.yaml
 
-  foreign:
-    <<: *classical
-    url: "https://raw.githubusercontent.com/juzvior/juzvior_mihomo_rules/main/rules/foreign.yaml"
-    path: ./ruleset/foreign.yaml
 
   private-domain:
     <<: *domain
