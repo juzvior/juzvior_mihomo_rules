@@ -135,6 +135,9 @@ proxy-groups:
   - name: 🐦 Twitter
     type: select
     proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+  - name: 🎵 TikTok
+    type: select
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 💬 其他社交
     type: select
     proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
@@ -407,7 +410,7 @@ rules:
   - RULE-SET,telegram-ip,✈️ Telegram,no-resolve
   - RULE-SET,twitter-domain,🐦 Twitter
   - RULE-SET,social-domain,💬 其他社交
-  - RULE-SET,tiktok-domain,💬 其他社交
+  - RULE-SET,tiktok-domain,🎵 TikTok
   - RULE-SET,paypal-domain,🚀 节点选择
   - RULE-SET,github-domain,🐙 GitHub
   - RULE-SET,steam-domain,🎮 Steam
