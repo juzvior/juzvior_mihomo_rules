@@ -84,26 +84,26 @@ proxy-providers:
     override:
       additional-prefix: "[机场1] "
     filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
-  # airport2:
-  #   type: http
-  #   url: "https://example.com/REPLACE_WITH_AIRPORT_2_SUBSCRIPTION"
-  #   path: ./providers/airport2.yaml
-  #   interval: 86400
-  #   proxy: DIRECT
-  #   health-check:
-  #     enable: true
-  #     url: https://www.gstatic.com/generate_204
-  #     interval: 300
-  #     lazy: true
-  #   override:
-  #     additional-prefix: "[机场2] "
-  #   filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
+  airport2:
+      type: http
+      url: "https://example.com/REPLACE_WITH_AIRPORT_2_SUBSCRIPTION"
+      path: ./providers/airport2.yaml
+      interval: 86400
+      proxy: DIRECT
+      health-check:
+        enable: true
+        url: https://www.gstatic.com/generate_204
+        interval: 300
+        lazy: true
+      override:
+        additional-prefix: "[机场2] "
+      filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
 
 proxy-groups:
   - name: 🚀 节点选择
     type: select
     proxies: [⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
-    use: [airport1]
+    use: [airport1, airport2]
 
   - name: ⚡ 自动选择
     type: url-test
@@ -112,7 +112,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
 
   - name: 🔀 故障转移
     type: fallback
@@ -120,7 +120,7 @@ proxy-groups:
     interval: 300
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
 
   - name: 🤖 OpenAI
     type: select
@@ -193,7 +193,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(🇭🇰 香港|Hong Kong|HK|HKG|🇭🇰)"
   - name: 🏝️ 台湾
     type: url-test
@@ -202,7 +202,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(🏝️ 台湾|台灣|Taiwan|TW|🇹🇼)"
   - name: 🇯🇵 日本
     type: url-test
@@ -211,7 +211,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(🇯🇵 日本|Japan|JP|东京|大阪|NRT|HND|KIX|🇯🇵)"
   - name: 🇸🇬 新加坡
     type: url-test
@@ -220,7 +220,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(🇸🇬 新加坡|狮城|Singapore|SG|SIN|XSP|🇸🇬)"
   - name: 🇰🇷 韩国
     type: url-test
@@ -229,7 +229,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(🇰🇷 韩国|韓國|Korea|KR|首尔|ICN|🇰🇷)"
   - name: 🇺🇸 美国
     type: url-test
@@ -238,7 +238,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(🇺🇸 美国|美國|United States|USA|US|洛杉矶|硅谷|LAX|SJC|SFO|JFK|🇺🇸)"
   - name: 🇪🇺 欧洲
     type: url-test
@@ -247,7 +247,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(🇪🇺 欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
   - name: 💸 低倍率
     type: url-test
@@ -256,7 +256,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(低倍|0.[0-9]|免费|free)"
   - name: 🏠 家宽
     type: url-test
@@ -265,7 +265,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
     empty-fallback: REJECT
-    use: [airport1]
+    use: [airport1, airport2]
     filter: "(?i)(家宽|住宅|原生IP|家庭宽带|ISP|residential)"
 
 rule-anchor:
