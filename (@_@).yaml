@@ -180,7 +180,7 @@ proxy-groups:
     proxies: [DIRECT, 🚀 节点选择]
   - name: 🌐 国外网站
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [🚀 节点选择, DIRECT]
   - name: 🐟 漏网之鱼
     type: select
     proxies: [DIRECT, 🚀 节点选择]
@@ -460,7 +460,6 @@ rules:
   - RULE-SET,apple-domain,🍎 Apple
   - RULE-SET,microsoft-domain,🪟 Microsoft
 
-  - RULE-SET,foreign,🚀 节点选择
   - RULE-SET,cn-domain,🇨🇳 国内直连
   - RULE-SET,geolocation-not-cn,🌐 国外网站
   - RULE-SET,cn-ip,🇨🇳 国内直连,no-resolve
