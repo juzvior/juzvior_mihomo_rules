@@ -1,3 +1,4 @@
 payload: []
   # 强制走代理（节点选择）的域名写这里，一行一条。示例：
   # - DOMAIN-SUFFIX,example.com
+  - DOMAIN-SUFFIX,javdb.com
