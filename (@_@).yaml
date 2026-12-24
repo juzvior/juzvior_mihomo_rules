@@ -101,7 +101,7 @@ tun:
 proxy-groups:
   - name: 🚀 节点选择
     type: select
-    proxies: [⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
+    proxies: [🇸🇬 新加坡, ⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
     use: [airport1]
 
   - name: ⚡ 自动选择
@@ -248,24 +248,6 @@ proxy-groups:
     empty-fallback: REJECT
     use: [airport1]
     filter: "(?i)(🇪🇺 欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
-  - name: 💸 低倍率
-    type: url-test
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    lazy: true
-    empty-fallback: REJECT
-    use: [airport1]
-    filter: "(?i)(低倍|0.[0-9]|免费|free)"
-  - name: 🏠 家宽
-    type: url-test
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    lazy: true
-    empty-fallback: REJECT
-    use: [airport1]
-    filter: "(?i)(家宽|住宅|原生IP|家庭宽带|ISP|residential)"
 
 rule-anchor:
   domain: &domain
