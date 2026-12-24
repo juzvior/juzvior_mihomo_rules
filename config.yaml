@@ -144,6 +144,9 @@ proxy-groups:
   - name: 🐙 GitHub
     type: select
     proxies: [🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🏝️ 台湾, 🇪🇺 欧洲]
+  - name: 📲 FCM推送
+    type: select
+    proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国]
   - name: 🎮 Steam
     type: select
     proxies: [🚀 节点选择, 🇭🇰 香港, 🏝️ 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
@@ -369,6 +372,10 @@ rule-providers:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs"
     path: ./ruleset/paypal-domain.mrs
+  fcm-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/googlefcm.mrs"
+    path: ./ruleset/fcm-domain.mrs
   cn-domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
@@ -402,6 +409,7 @@ rules:
   - DOMAIN-SUFFIX,meta.ai,💡 Muse
   - RULE-SET,ai-domain,🔮 其他AI
   - RULE-SET,youtube-domain,📺 YouTube
+  - RULE-SET,fcm-domain,📲 FCM推送
   - RULE-SET,google-domain,🔍 Google
   - RULE-SET,netflix-domain,🎬 流媒体
   - RULE-SET,disney-domain,🎬 流媒体
