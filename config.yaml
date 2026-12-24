@@ -103,30 +103,57 @@ proxy-groups:
     lazy: true
     use: [airport1]
 
-  - name: AI
+  - name: OpenAI
     type: select
-    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国]
-  - name: 流媒体
+    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
+  - name: Claude
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 韩国, 欧洲]
-  - name: 社交
+    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
+  - name: Gemini
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国]
-  - name: 开发
+    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
+  - name: 其他AI
     type: select
-    proxies: [节点选择, 香港, 日本, 新加坡, 美国, 台湾]
+    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
   - name: Google
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国]
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
+  - name: YouTube
+    type: select
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
+  - name: 流媒体
+    type: select
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
+  - name: 社交
+    type: select
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
+  - name: GitHub
+    type: select
+    proxies: [节点选择, 香港, 日本, 新加坡, 美国, 台湾, 欧洲]
+  - name: Steam
+    type: select
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, DIRECT]
+  - name: Apple
+    type: select
+    proxies: [DIRECT, 节点选择]
+  - name: Microsoft
+    type: select
+    proxies: [DIRECT, 节点选择]
+  - name: PT站
+    type: select
+    proxies: [DIRECT, 节点选择]
   - name: 广告拦截
     type: select
     proxies: [REJECT, DIRECT]
   - name: 国内直连
     type: select
     proxies: [DIRECT, 节点选择]
+  - name: 国外网站
+    type: select
+    proxies: [DIRECT, 节点选择]
   - name: 漏网之鱼
     type: select
-    proxies: [节点选择, DIRECT]
+    proxies: [DIRECT, 节点选择]
 
   - name: 香港
     type: url-test
@@ -220,6 +247,11 @@ rule-providers:
     url: "https://raw.githubusercontent.com/juzvior/juzvior_mihomo_rules/main/rules/custom-reject.yaml"
     path: ./ruleset/custom-reject.yaml
 
+  pt-sites:
+    <<: *classical
+    url: "https://raw.githubusercontent.com/juzvior/juzvior_mihomo_rules/main/rules/pt-sites.yaml"
+    path: ./ruleset/pt-sites.yaml
+
   private-domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
@@ -232,10 +264,38 @@ rule-providers:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs"
     path: ./ruleset/ads-domain.mrs
+  openai-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs"
+    path: ./ruleset/openai-domain.mrs
+  anthropic-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs"
+    path: ./ruleset/anthropic-domain.mrs
+  gemini-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.mrs"
+    path: ./ruleset/gemini-domain.mrs
   ai-domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
     path: ./ruleset/ai-domain.mrs
+  apple-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"
+    path: ./ruleset/apple-domain.mrs
+  microsoft-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"
+    path: ./ruleset/microsoft-domain.mrs
+  steam-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs"
+    path: ./ruleset/steam-domain.mrs
+  steam-cn-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.mrs"
+    path: ./ruleset/steam-cn-domain.mrs
   youtube-domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"
@@ -294,18 +354,24 @@ rule-providers:
     path: ./ruleset/geolocation-not-cn.mrs
 
 rules:
-  # 自己的规则最优先
+  # 自己的规则最优先；白名单模式：只有明确命中的才走代理，其余直连
   - RULE-SET,custom-reject,REJECT
   - RULE-SET,custom-direct,DIRECT
   - RULE-SET,custom-proxy,节点选择
+  - RULE-SET,pt-sites,PT站
 
   - RULE-SET,private-domain,DIRECT
   - RULE-SET,private-ip,DIRECT,no-resolve
   - RULE-SET,ads-domain,广告拦截
   - RULE-SET,apple-cn-domain,DIRECT
+  - RULE-SET,steam-cn-domain,DIRECT
 
-  - RULE-SET,ai-domain,AI
-  - RULE-SET,youtube-domain,流媒体
+  - RULE-SET,openai-domain,OpenAI
+  - RULE-SET,anthropic-domain,Claude
+  - RULE-SET,gemini-domain,Gemini
+  - RULE-SET,ai-domain,其他AI
+  - RULE-SET,youtube-domain,YouTube
+  - RULE-SET,google-domain,Google
   - RULE-SET,netflix-domain,流媒体
   - RULE-SET,disney-domain,流媒体
   - RULE-SET,spotify-domain,流媒体
@@ -313,10 +379,12 @@ rules:
   - RULE-SET,telegram-ip,社交,no-resolve
   - RULE-SET,twitter-domain,社交
   - RULE-SET,social-domain,社交
-  - RULE-SET,github-domain,开发
-  - RULE-SET,google-domain,Google
+  - RULE-SET,github-domain,GitHub
+  - RULE-SET,steam-domain,Steam
+  - RULE-SET,apple-domain,Apple
+  - RULE-SET,microsoft-domain,Microsoft
 
   - RULE-SET,cn-domain,国内直连
-  - RULE-SET,geolocation-not-cn,节点选择
+  - RULE-SET,geolocation-not-cn,国外网站
   - RULE-SET,cn-ip,国内直连,no-resolve
   - MATCH,漏网之鱼
