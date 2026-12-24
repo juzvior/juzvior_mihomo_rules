@@ -28,7 +28,6 @@ payload:
   - DOMAIN-SUFFIX,substack.com
   - DOMAIN-SUFFIX,notion.so
   - DOMAIN-SUFFIX,notion.com
-  - DOMAIN-SUFFIX,figma.com
   - DOMAIN-SUFFIX,vercel.app
   - DOMAIN-SUFFIX,netlify.app
   - DOMAIN-SUFFIX,cloudflare.com
