@@ -198,15 +198,15 @@ rule-providers:
   # 自己的规则：改仓库 rules/ 下文件，客户端每天自动拉取，也可手动刷新。
   custom-direct:
     <<: *classical
-    url: "https://raw.githubusercontent.com/juzvior/clash-rules/main/rules/custom-direct.yaml"
+    url: "https://raw.githubusercontent.com/juzvior/juzvior_mihomo_rules/main/rules/custom-direct.yaml"
     path: ./ruleset/custom-direct.yaml
   custom-proxy:
     <<: *classical
-    url: "https://raw.githubusercontent.com/juzvior/clash-rules/main/rules/custom-proxy.yaml"
+    url: "https://raw.githubusercontent.com/juzvior/juzvior_mihomo_rules/main/rules/custom-proxy.yaml"
     path: ./ruleset/custom-proxy.yaml
   custom-reject:
     <<: *classical
-    url: "https://raw.githubusercontent.com/juzvior/clash-rules/main/rules/custom-reject.yaml"
+    url: "https://raw.githubusercontent.com/juzvior/juzvior_mihomo_rules/main/rules/custom-reject.yaml"
     path: ./ruleset/custom-reject.yaml
 
   private-domain:
