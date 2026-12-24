@@ -85,19 +85,19 @@ proxy-providers:
       additional-prefix: "[机场1] "
     filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
   airport2:
-      type: http
-      url: "https://example.com/REPLACE_WITH_AIRPORT_2_SUBSCRIPTION"
-      path: ./providers/airport2.yaml
-      interval: 86400
-      proxy: DIRECT
-      health-check:
-        enable: true
-        url: https://www.gstatic.com/generate_204
-        interval: 300
-        lazy: true
-      override:
-        additional-prefix: "[机场2] "
-      filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
+    type: http
+    url: "https://example.com/REPLACE_WITH_AIRPORT_2_SUBSCRIPTION"
+    path: ./providers/airport2.yaml
+    interval: 86400
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      lazy: true
+    override:
+      additional-prefix: "[机场2] "
+    filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"
 
 proxy-groups:
   - name: 🚀 节点选择
