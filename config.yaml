@@ -23,6 +23,9 @@ sniffer:
       ports: [443, 8443]
     QUIC:
       ports: [443, 8443]
+  skip-domain:
+    - "Mijia Cloud"
+    - "+.push.apple.com"
 
 dns:
   enable: true
@@ -105,7 +108,7 @@ proxy-groups:
     proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国]
   - name: 流媒体
     type: select
-    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 韩国]
+    proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 韩国, 欧洲]
   - name: 社交
     type: select
     proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国]
@@ -173,6 +176,14 @@ proxy-groups:
     lazy: true
     use: [airport1]
     filter: "(?i)(美国|美國|United States|USA|US|洛杉矶|硅谷|🇺🇸)"
+  - name: 欧洲
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    use: [airport1]
+    filter: "(?i)(欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
 
 rule-anchor:
   domain: &domain
@@ -253,6 +264,22 @@ rule-providers:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"
     path: ./ruleset/google-domain.mrs
+  apple-cn-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.mrs"
+    path: ./ruleset/apple-cn-domain.mrs
+  disney-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs"
+    path: ./ruleset/disney-domain.mrs
+  spotify-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"
+    path: ./ruleset/spotify-domain.mrs
+  social-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs"
+    path: ./ruleset/social-domain.mrs
   cn-domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
@@ -275,13 +302,17 @@ rules:
   - RULE-SET,private-domain,DIRECT
   - RULE-SET,private-ip,DIRECT,no-resolve
   - RULE-SET,ads-domain,广告拦截
+  - RULE-SET,apple-cn-domain,DIRECT
 
   - RULE-SET,ai-domain,AI
   - RULE-SET,youtube-domain,流媒体
   - RULE-SET,netflix-domain,流媒体
+  - RULE-SET,disney-domain,流媒体
+  - RULE-SET,spotify-domain,流媒体
   - RULE-SET,telegram-domain,社交
   - RULE-SET,telegram-ip,社交,no-resolve
   - RULE-SET,twitter-domain,社交
+  - RULE-SET,social-domain,社交
   - RULE-SET,github-domain,开发
   - RULE-SET,google-domain,Google
 
