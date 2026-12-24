@@ -33,6 +33,8 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
+    - rule-set:private-domain
+    - rule-set:cn-domain
     - "*.lan"
     - "*.local"
     - "+.msftconnecttest.com"
@@ -50,6 +52,11 @@ dns:
     "geosite:cn,private":
       - https://dns.alidns.com/dns-query
       - https://doh.pub/dns-query
+
+hosts:
+  'services.googleapis.cn': 'services.googleapis.com'
+  '+.mcdn.bilivideo.com': ['0.0.0.0']
+  '+.mcdn.bilivideo.cn': ['0.0.0.0']
 
 # 机场只提供节点。把占位符换成本地订阅链接；多机场复制 airport1 改名即可。
 proxy-providers:
@@ -232,6 +239,24 @@ proxy-groups:
     empty-fallback: REJECT
     use: [airport1]
     filter: "(?i)(🇪🇺 欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
+  - name: 💸 低倍率
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    empty-fallback: REJECT
+    use: [airport1]
+    filter: "(?i)(低倍|0\.[0-9]|免费|free)"
+  - name: 🏠 家宽
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    empty-fallback: REJECT
+    use: [airport1]
+    filter: "(?i)(家宽|住宅|原生IP|家庭宽带|ISP|residential)"
 
 rule-anchor:
   domain: &domain
@@ -373,6 +398,18 @@ rule-providers:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/googlefcm.mrs"
     path: ./ruleset/fcm-domain.mrs
+  microsoft-cn-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs"
+    path: ./ruleset/microsoft-cn-domain.mrs
+  games-cn-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs"
+    path: ./ruleset/games-cn-domain.mrs
+  games-download-cn-domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download@cn.mrs"
+    path: ./ruleset/games-download-cn-domain.mrs
   cn-domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
@@ -398,6 +435,9 @@ rules:
   - RULE-SET,ads-domain,🛑 广告拦截
   - RULE-SET,apple-cn-domain,DIRECT
   - RULE-SET,steam-cn-domain,DIRECT
+  - RULE-SET,microsoft-cn-domain,DIRECT
+  - RULE-SET,games-cn-domain,DIRECT
+  - RULE-SET,games-download-cn-domain,DIRECT
 
   - RULE-SET,openai-domain,🤖 OpenAI
   - RULE-SET,anthropic-domain,🧠 Claude
