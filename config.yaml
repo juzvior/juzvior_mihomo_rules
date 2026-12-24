@@ -19,7 +19,10 @@ proxy-providers:
       lazy: true
     override:
       additional-prefix: "[机场1] "  # 节点名前缀，区分机场
-    filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"  # 过滤机场信息占位节点
+      proxy-name:  # 节点名替换：台湾旗 emoji 不渲染，换成岛
+        - pattern: "🇹🇼"
+          target: "🏝️"
+    filter: "^(?!.*(剩余流量|套餐到期|到期时间|官网|公告|订阅|流量|客服|邀请|确认客户端|已弃用|最新版本|返利|频道|工单|Expire|Traffic|USED|TOTAL|EMAIL|Panel|Channel)).*$"  # 过滤机场信息占位节点
 
 # ===== 基础设置 =====
 mixed-port: 7890
