@@ -115,6 +115,9 @@ proxy-groups:
   - name: 其他AI
     type: select
     proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
+  - name: Muse
+    type: select
+    proxies: [节点选择, 美国, 日本, 新加坡, 香港, 台湾, 韩国, 欧洲]
   - name: Google
     type: select
     proxies: [节点选择, 香港, 台湾, 日本, 新加坡, 美国, 欧洲]
@@ -369,6 +372,8 @@ rules:
   - RULE-SET,openai-domain,OpenAI
   - RULE-SET,anthropic-domain,Claude
   - RULE-SET,gemini-domain,Gemini
+  - DOMAIN-SUFFIX,muse.ai,Muse
+  - DOMAIN-SUFFIX,meta.ai,Muse
   - RULE-SET,ai-domain,其他AI
   - RULE-SET,youtube-domain,YouTube
   - RULE-SET,google-domain,Google
