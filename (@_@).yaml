@@ -456,6 +456,17 @@ rules:
   - DOMAIN-SUFFIX,meta.ai,💡 Muse
   - DOMAIN-SUFFIX,meta.com,💡 Muse
   - DOMAIN-SUFFIX,fbcdn.net,💡 Muse
+  # Meta 系其余域名：防漏网直连，统一走节点选择
+  - DOMAIN-SUFFIX,facebook.com,🚀 节点选择
+  - DOMAIN-SUFFIX,facebook.net,🚀 节点选择
+  - DOMAIN-SUFFIX,fbsbx.com,🚀 节点选择
+  - DOMAIN-SUFFIX,instagram.com,🚀 节点选择
+  - DOMAIN-SUFFIX,cdninstagram.com,🚀 节点选择
+  - DOMAIN-SUFFIX,messenger.com,🚀 节点选择
+  - DOMAIN-SUFFIX,whatsapp.com,🚀 节点选择
+  - DOMAIN-SUFFIX,whatsapp.net,🚀 节点选择
+  - DOMAIN-SUFFIX,threads.net,🚀 节点选择
+  - DOMAIN-SUFFIX,oculus.com,🚀 节点选择
   - RULE-SET,ai-domain,🔮 其他AI
   - RULE-SET,youtube-domain,📺 YouTube
   - RULE-SET,fcm-domain,🔍 Google
