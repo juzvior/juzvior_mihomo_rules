@@ -454,6 +454,8 @@ rules:
   - RULE-SET,gemini-domain,✨ Gemini
   - DOMAIN-SUFFIX,muse.ai,💡 Muse
   - DOMAIN-SUFFIX,meta.ai,💡 Muse
+  - DOMAIN-SUFFIX,meta.com,💡 Muse
+  - DOMAIN-SUFFIX,fbcdn.net,💡 Muse
   - RULE-SET,ai-domain,🔮 其他AI
   - RULE-SET,youtube-domain,📺 YouTube
   - RULE-SET,fcm-domain,🔍 Google
