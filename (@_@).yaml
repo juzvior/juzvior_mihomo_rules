@@ -456,6 +456,8 @@ rules:
   - DOMAIN-SUFFIX,oaiusercontent.com,🤖 OpenAI
   - DOMAIN-SUFFIX,claude.ai,🧠 Claude
   - DOMAIN-SUFFIX,anthropic.com,🧠 Claude
+  - DOMAIN-SUFFIX,claude.com,🧠 Claude
+  - DOMAIN-SUFFIX,claudeusercontent.com,🧠 Claude
   - DOMAIN,gemini.google.com,✨ Gemini
   - DOMAIN,aistudio.google.com,✨ Gemini
   - DOMAIN-SUFFIX,grok.com,🔮 其他AI
@@ -479,6 +481,13 @@ rules:
   - DOMAIN-SUFFIX,whatsapp.net,🚀 节点选择
   - DOMAIN-SUFFIX,threads.net,🚀 节点选择
   - DOMAIN-SUFFIX,oculus.com,🚀 节点选择
+  - DOMAIN-SUFFIX,fb.com,🚀 节点选择
+  - DOMAIN-SUFFIX,fb.me,🚀 节点选择
+  - DOMAIN-SUFFIX,m.me,🚀 节点选择
+  - DOMAIN-SUFFIX,ig.me,🚀 节点选择
+  - DOMAIN-SUFFIX,wa.me,🚀 节点选择
+  - DOMAIN-SUFFIX,whatsapp.biz,🚀 节点选择
+  - DOMAIN-SUFFIX,oculuscdn.com,🚀 节点选择
   - RULE-SET,ai-domain,🔮 其他AI
   - RULE-SET,youtube-domain,📺 YouTube
   - RULE-SET,fcm-domain,🔍 Google
