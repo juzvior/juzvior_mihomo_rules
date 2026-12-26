@@ -1,3 +1,4 @@
-payload: []
+payload:
   # 强制直连的域名写这里，一行一条。示例：
   # - DOMAIN-SUFFIX,example.cn
+  - DOMAIN-SUFFIX,bitwarden.com
