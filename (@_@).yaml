@@ -449,6 +449,18 @@ rules:
   - RULE-SET,games-cn-domain,DIRECT
   - RULE-SET,games-download-cn-domain,DIRECT
 
+  # AI 服务显式域名（防资源域名漏网直连，规则集未必全覆盖）
+  - DOMAIN-SUFFIX,chatgpt.com,🤖 OpenAI
+  - DOMAIN-SUFFIX,openai.com,🤖 OpenAI
+  - DOMAIN-SUFFIX,oaistatic.com,🤖 OpenAI
+  - DOMAIN-SUFFIX,oaiusercontent.com,🤖 OpenAI
+  - DOMAIN-SUFFIX,claude.ai,🧠 Claude
+  - DOMAIN-SUFFIX,anthropic.com,🧠 Claude
+  - DOMAIN,gemini.google.com,✨ Gemini
+  - DOMAIN,aistudio.google.com,✨ Gemini
+  - DOMAIN-SUFFIX,grok.com,🔮 其他AI
+  - DOMAIN-SUFFIX,x.ai,🔮 其他AI
+  - DOMAIN-SUFFIX,perplexity.ai,🔮 其他AI
   - RULE-SET,openai-domain,🤖 OpenAI
   - RULE-SET,anthropic-domain,🧠 Claude
   - RULE-SET,gemini-domain,✨ Gemini
@@ -471,6 +483,9 @@ rules:
   - RULE-SET,youtube-domain,📺 YouTube
   - RULE-SET,fcm-domain,🔍 Google
   - RULE-SET,google-domain,🔍 Google
+  - DOMAIN-SUFFIX,gstatic.com,🔍 Google
+  - DOMAIN-SUFFIX,googleapis.com,🔍 Google
+  - DOMAIN-SUFFIX,googleusercontent.com,🔍 Google
   - RULE-SET,netflix-domain,🎬 流媒体
   - RULE-SET,disney-domain,🎬 流媒体
   - RULE-SET,spotify-domain,🎬 流媒体
