@@ -176,6 +176,12 @@ proxy-groups:
   - name: 🪟 Microsoft
     type: select
     proxies: [DIRECT, 🚀 节点选择]
+  - name: 📝 Notion
+    type: select
+    proxies: [DIRECT, 🚀 节点选择]
+  - name: 🎨 Figma
+    type: select
+    proxies: [DIRECT, 🚀 节点选择]
   - name: 📥 PT站
     type: select
     proxies: [DIRECT, 🚀 节点选择]
@@ -429,6 +435,9 @@ rules:
   - RULE-SET,custom-reject,REJECT
   - RULE-SET,custom-direct,DIRECT
   - RULE-SET,custom-proxy,🚀 节点选择
+  - DOMAIN-SUFFIX,notion.so,📝 Notion
+  - DOMAIN-SUFFIX,notion.com,📝 Notion
+  - DOMAIN-SUFFIX,figma.com,🎨 Figma
   - RULE-SET,pt-sites,📥 PT站
 
   - RULE-SET,private-domain,DIRECT
