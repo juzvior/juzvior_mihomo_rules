@@ -126,7 +126,7 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     lazy: true
-    proxies: [🇸🇬 新加坡, 🇯🇵 日本]
+    proxies: [🇯🇵 日本, 🇸🇬 新加坡]
 
   - name: 🤖 OpenAI
     type: select
