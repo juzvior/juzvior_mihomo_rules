@@ -136,15 +136,21 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     lazy: true
-    empty-fallback: REJECT
-    use: [airport1, airport2]
+    proxies: [机场1·全部, 机场2·全部]  # 机场1稳/低延迟优先, 机场2兜底
+
+  - name: 📦 大流量
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    lazy: true
+    proxies: [机场2·全部, 机场1·全部]  # 机场2流量多/速度不差优先, 机场1兜底
 
   - name: 🤖 AI故障转移
     type: fallback
     url: https://www.gstatic.com/generate_204
     interval: 300
     lazy: true
-    proxies: [🇯🇵 日本, 🇸🇬 新加坡]
+    proxies: [机场1·日本, 机场1·新加坡, 机场2·日本, 机场2·新加坡]  # 机场1优先, 机场2兜底
 
   - name: 🤖 OpenAI
     type: select
@@ -166,10 +172,10 @@ proxy-groups:
     proxies: [🔀 故障转移, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 📺 YouTube
     type: select
-    proxies: [🔀 故障转移, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [📦 大流量, 🔀 故障转移, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🎬 流媒体
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [📦 大流量, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: ✈️ Telegram
     type: select
     proxies: [🔀 故障转移, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
@@ -178,7 +184,7 @@ proxy-groups:
     proxies: [🔀 故障转移, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🎵 TikTok
     type: select
-    proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [📦 大流量, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 💬 其他社交
     type: select
     proxies: [🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
@@ -279,6 +285,66 @@ proxy-groups:
     empty-fallback: REJECT
     use: [airport1, airport2]
     filter: "(?i)(🇪🇺 欧洲|英国|德国|法国|荷兰|意大利|西班牙|瑞士|瑞典|Europe|UK|Germany|France|Netherlands|🇬🇧|🇩🇪|🇫🇷|🇳🇱)"
+
+  # ===== 隐藏子组（分机场测速, 面板不显示）=====
+  - name: 机场1·全部
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    hidden: true
+    empty-fallback: REJECT
+    use: [airport1]
+  - name: 机场2·全部
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    hidden: true
+    empty-fallback: REJECT
+    use: [airport2]
+  - name: 机场1·日本
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    hidden: true
+    empty-fallback: REJECT
+    use: [airport1]
+    filter: "(?i)(🇯🇵 日本|Japan|JP|东京|大阪|NRT|HND|KIX|🇯🇵)"
+  - name: 机场1·新加坡
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    hidden: true
+    empty-fallback: REJECT
+    use: [airport1]
+    filter: "(?i)(🇸🇬 新加坡|狮城|Singapore|SG|SIN|XSP|🇸🇬)"
+  - name: 机场2·日本
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    hidden: true
+    empty-fallback: REJECT
+    use: [airport2]
+    filter: "(?i)(🇯🇵 日本|Japan|JP|东京|大阪|NRT|HND|KIX|🇯🇵)"
+  - name: 机场2·新加坡
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    hidden: true
+    empty-fallback: REJECT
+    use: [airport2]
+    filter: "(?i)(🇸🇬 新加坡|狮城|Singapore|SG|SIN|XSP|🇸🇬)"
 
 rule-anchor:
   domain: &domain
