@@ -531,6 +531,10 @@ rules:
   - RULE-SET,games-cn-domain,DIRECT
   - RULE-SET,games-download-cn-domain,DIRECT
 
+  # 拒绝 QUIC(UDP 443): 国内直连已在上面放行, 其余 QUIC 逼浏览器回退 TCP,
+  # 避免节点 UDP 转发差导致 ERR_QUIC_PROTOCOL_ERROR(Edge 尤其明显)
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+
   # AI 服务显式域名（防资源域名漏网直连，规则集未必全覆盖）
   - DOMAIN-SUFFIX,chatgpt.com,🤖 OpenAI
   - DOMAIN-SUFFIX,openai.com,🤖 OpenAI
