@@ -119,7 +119,7 @@ tun:
 proxy-groups:
   - name: 🚀 节点选择
     type: select
-    proxies: [🇸🇬 新加坡, 🛫 机场2, ⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
+    proxies: [🇸🇬 新加坡, 🛫 备用机场, ⚡ 自动选择, 🔀 故障转移, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇰🇷 韩国, 🇺🇸 美国, DIRECT]
     use: [airport1, airport2]
 
   - name: ⚡ 自动选择
@@ -138,7 +138,7 @@ proxy-groups:
     lazy: true
     proxies: [机场1·全部, 机场2·全部]  # 机场1稳/低延迟优先, 机场2兜底
 
-  - name: 🛫 机场2
+  - name: 🛫 备用机场
     type: select
     proxies: [机场2·全部]  # 默认机场2自动测速最快节点, 也可手动选下面任一机场2节点
     use: [airport2]
@@ -152,73 +152,73 @@ proxy-groups:
 
   - name: 🤖 OpenAI
     type: select
-    proxies: [🤖 AI故障转移, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🤖 AI故障转移, 🛫 备用机场, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🧠 Claude
     type: select
-    proxies: [🤖 AI故障转移, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🤖 AI故障转移, 🛫 备用机场, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: ✨ Gemini
     type: select
-    proxies: [🤖 AI故障转移, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🤖 AI故障转移, 🛫 备用机场, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🔮 其他AI
     type: select
-    proxies: [🤖 AI故障转移, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🤖 AI故障转移, 🛫 备用机场, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 💡 Muse
     type: select
-    proxies: [🤖 AI故障转移, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
+    proxies: [🤖 AI故障转移, 🛫 备用机场, 🇸🇬 新加坡, 🚀 节点选择, 🇺🇸 美国, 🇯🇵 日本, 🇭🇰 香港, 🇨🇳 台湾, 🇰🇷 韩国, 🇪🇺 欧洲]
   - name: 🔍 Google
     type: select
-    proxies: [🔀 故障转移, 🛫 机场2, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🔀 故障转移, 🛫 备用机场, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 📺 YouTube
     type: select
-    proxies: [🛫 机场2, 🔀 故障转移, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🛫 备用机场, 🔀 故障转移, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🎬 流媒体
     type: select
-    proxies: [🛫 机场2, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🛫 备用机场, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: ✈️ Telegram
     type: select
-    proxies: [🔀 故障转移, 🛫 机场2, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🔀 故障转移, 🛫 备用机场, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🐦 Twitter
     type: select
-    proxies: [🔀 故障转移, 🛫 机场2, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🔀 故障转移, 🛫 备用机场, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🎵 TikTok
     type: select
-    proxies: [🛫 机场2, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🛫 备用机场, 🚀 节点选择, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 💬 其他社交
     type: select
-    proxies: [🚀 节点选择, 🛫 机场2, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
+    proxies: [🚀 节点选择, 🛫 备用机场, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇪🇺 欧洲]
   - name: 🐙 GitHub
     type: select
-    proxies: [🔀 故障转移, 🛫 机场2, 🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇨🇳 台湾, 🇪🇺 欧洲]
+    proxies: [🔀 故障转移, 🛫 备用机场, 🚀 节点选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🇨🇳 台湾, 🇪🇺 欧洲]
   - name: 🎮 Steam
     type: select
-    proxies: [🚀 节点选择, 🛫 机场2, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
+    proxies: [🚀 节点选择, 🛫 备用机场, 🇭🇰 香港, 🇨🇳 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, DIRECT]
   - name: 🍎 Apple
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [DIRECT, 🛫 备用机场, 🚀 节点选择]
   - name: 🪟 Microsoft
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [DIRECT, 🛫 备用机场, 🚀 节点选择]
   - name: 📝 Notion
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [DIRECT, 🛫 备用机场, 🚀 节点选择]
   - name: 🎨 Figma
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [DIRECT, 🛫 备用机场, 🚀 节点选择]
   - name: 📥 PT站
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [DIRECT, 🛫 备用机场, 🚀 节点选择]
   - name: 🛑 广告拦截
     type: select
     proxies: [REJECT, DIRECT]
   - name: 🇨🇳 国内直连
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [DIRECT, 🛫 备用机场, 🚀 节点选择]
   - name: 🌐 国外网站
     type: select
-    proxies: [🚀 节点选择, DIRECT]
+    proxies: [🚀 节点选择, 🛫 备用机场, DIRECT]
   - name: 🐟 漏网之鱼
     type: select
-    proxies: [DIRECT, 🚀 节点选择]
+    proxies: [DIRECT, 🛫 备用机场, 🚀 节点选择]
 
   - name: 🇭🇰 香港
     type: url-test
